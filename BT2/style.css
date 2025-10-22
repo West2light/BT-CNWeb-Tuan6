@@ -1,0 +1,245 @@
+/* CSS Variables for consistent styling */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --accent-color: #e74c3c;
+    --text-color: #333;
+    --light-gray: #f4f4f4;
+    --dark-gray: #444;
+    --box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    --spacing-sm: 10px;
+    --spacing-md: 20px;
+    --spacing-lg: 30px;
+    --border-radius: 4px;
+}
+
+/* Base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-gray);
+}
+
+/* Header and Navigation */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: var(--spacing-md);
+    position: sticky;
+    top: 0;
+    box-shadow: var(--box-shadow);
+    z-index: 100;
+}
+
+header h1 {
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+nav ul li {
+    margin-right: var(--spacing-md);
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--light-gray);
+}
+
+/* Main content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+}
+
+section {
+    margin-bottom: var(--spacing-lg);
+}
+
+section h2 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: var(--spacing-sm);
+}
+
+/* Product list */
+#danh-sach-san-pham {
+    margin-top: var(--spacing-lg);
+}
+
+#danh-sach-san-pham h2 {
+    text-align: center;
+}
+
+/* Product grid using flexbox */
+#danh-sach-san-pham {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+.product {
+    flex: 1 1 30%;
+    min-width: 250px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    background-color: white;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-sm);
+}
+
+.product h3 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.product p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.price {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Form styling */
+form {
+    max-width: 500px;
+    margin: var(--spacing-md) auto;
+    background-color: white;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+form div {
+    margin-bottom: var(--spacing-md);
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-family: inherit;
+}
+
+button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #27ae60;
+}
+
+/* Introduction section */
+#gioi-thieu {
+    background-color: white;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+#gioi-thieu p {
+    font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-gray);
+    color: white;
+    text-align: center;
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+/* Responsive design */
+/* For tablets */
+@media (max-width: 900px) {
+    .product {
+        flex: 1 1 45%;
+    }
+}
+
+/* For mobile */
+@media (max-width: 600px) {
+
+    /* Change product list to stack vertically */
+    .product {
+        flex: 1 1 100%;
+    }
+
+    /* Make navigation vertical */
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin: var(--spacing-sm) 0;
+        margin-right: 0;
+    }
+
+    /* Adjust header for mobile */
+    header {
+        padding: var(--spacing-sm);
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+}
