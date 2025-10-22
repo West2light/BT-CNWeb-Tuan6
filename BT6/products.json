@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "name": "Nhà giả kim",
+        "desc": "Một cuốn tiểu thuyết lôi cuốn về cuộc sống và hành trình tìm kiếm bản thân.",
+        "price": 120000,
+        "category": "Tiểu thuyết",
+        "image": "../Ảnh-product/Nhà-giả-kim.png"
+    },
+    {
+        "id": 2,
+        "name": "Sách Kỹ năng sống",
+        "desc": "Hướng dẫn thực tế giúp cải thiện thói quen và nâng cao hiệu suất cá nhân.",
+        "price": 89000,
+        "category": "Kỹ năng sống",
+        "image": "../Ảnh-product/Sách-kỹ-năng-sống.png"
+    },
+    {
+        "id": 3,
+        "name": "Sách Thiếu nhi",
+        "desc": "Những câu chuyện nhẹ nhàng, giáo dục, phù hợp cho bé phát triển tư duy và tình cảm.",
+        "price": 75000,
+        "category": "Thiếu nhi",
+        "image": "../Ảnh-product/Sách-thiếu-nhi.png"
+    }
+]
+

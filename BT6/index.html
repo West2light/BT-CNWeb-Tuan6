@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng Sách ABC</title>
+    <!-- Liên kết file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===== HEADER - Thanh điều hướng cố định ===== -->
+    <header>
+        <div class="container header-inner">
+            <h1>Cửa hàng Sách ABC</h1>
+            <!-- Menu điều hướng ngang -->
+            <nav>
+                <ul>
+                    <li><a href="#gioi-thieu">Trang chủ</a></li>
+                    <li><a href="#danh-sach-san-pham">Sản phẩm</a></li>
+                    <li><a href="#gioi-thieu">Giới thiệu</a></li>
+                    <li><a href="#lien-he">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION - Phần giới thiệu nổi bật ===== -->
+    <section class="hero">
+        <div class="container">
+            <h2>Giới thiệu</h2>
+            <p>Chào mừng đến với Cửa hàng Sách ABC — nơi quy tụ những đầu sách hay, phục vụ mọi sở thích đọc. Tìm kiếm,
+                chọn mua và khám phá kiến thức mỗi ngày.</p>
+            <!-- Call-to-Action button -->
+            <a href="#danh-sach-san-pham" class="btn-primary">Khám phá ngay</a>
+        </div>
+    </section>
+
+    <!-- ===== NỘI DUNG CHÍNH ===== -->
+    <main>
+        <!-- ===== DANH SÁCH SẢN PHẨM ===== -->
+        <section id="danh-sach-san-pham" class="products-section">
+            <div class="container">
+                <h2>Sản phẩm nổi bật</h2>
+
+                <!-- ===== THANH TÌM KIẾM VÀ BỘ LỌC NÂNG CAO ===== -->
+                <div class="product-controls">
+                    <!-- Tìm kiếm sản phẩm -->
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                        <button id="searchBtn" class="btn-secondary">🔍 Tìm</button>
+                    </div>
+                    
+                    <!-- Lọc theo giá -->
+                    <div class="filter-group">
+                        <label for="priceFilter">Lọc theo giá:</label>
+                        <select id="priceFilter" class="filter-select">
+                            <option value="all">Tất cả</option>
+                            <option value="0-50000">Dưới 50.000₫</option>
+                            <option value="50000-100000">50.000₫ - 100.000₫</option>
+                            <option value="100000-200000">100.000₫ - 200.000₫</option>
+                            <option value="200000">Trên 200.000₫</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Sắp xếp -->
+                    <div class="filter-group">
+                        <label for="sortSelect">Sắp xếp:</label>
+                        <select id="sortSelect" class="filter-select">
+                            <option value="default">Mặc định</option>
+                            <option value="name-asc">Tên A-Z</option>
+                            <option value="name-desc">Tên Z-A</option>
+                            <option value="price-asc">Giá tăng dần</option>
+                            <option value="price-desc">Giá giảm dần</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Nút thêm sản phẩm -->
+                    <button id="addProductBtn" class="btn-primary">+ Thêm sản phẩm</button>
+                </div>
+
+                <!-- ===== FORM THÊM SẢN PHẨM (Ẩn mặc định) ===== -->
+                <div id="addProductForm" class="hidden">
+                    <form id="productForm" class="product-form">
+                        <h3>Thêm sản phẩm mới</h3>
+                        
+                        <!-- Thông báo lỗi -->
+                        <p id="errorMsg" class="error-message hidden"></p>
+                        
+                        <div>
+                            <label for="productName">Tên sản phẩm <span class="required">*</span></label>
+                            <input type="text" id="productName" name="productName">
+                        </div>
+                        <div>
+                            <label for="productDesc">Mô tả <span class="required">*</span></label>
+                            <textarea id="productDesc" name="productDesc" rows="3"></textarea>
+                        </div>
+                        <div>
+                            <label for="productPrice">Giá (₫) <span class="required">*</span></label>
+                            <input type="number" id="productPrice" name="productPrice" min="0" step="1000">
+                        </div>
+                        <div>
+                            <label for="productImage">URL hình ảnh</label>
+                            <input type="text" id="productImage" name="productImage" placeholder="../Ảnh-product/...">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Thêm sản phẩm</button>
+                            <button type="button" id="cancelBtn" class="btn-secondary">Hủy</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Grid layout hiển thị 3 cột trên desktop, responsive trên mobile -->
+                <!-- Sản phẩm sẽ được load từ LocalStorage bằng JavaScript -->
+                <div class="products-grid" id="products-grid">
+                    <!-- Các sản phẩm sẽ được render động từ LocalStorage -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FORM LIÊN HỆ ===== -->
+        <section id="lien-he">
+            <div class="container">
+                <h2>Liên hệ</h2>
+                <!-- Form căn giữa với validation -->
+                <form action="#" method="post" novalidate>
+                    <!-- Trường nhập tên -->
+                    <div>
+                        <label for="name">Tên</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <!-- Trường nhập email -->
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <!-- Trường nhập nội dung -->
+                    <div>
+                        <label for="message">Nội dung</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <!-- Nút gửi form -->
+                    <div>
+                        <button type="submit" class="btn-primary">Gửi</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container footer-inner">
+            <p>Cửa hàng Sách ABC — Địa chỉ: 123 Đường Sách, Thành phố</p>
+            <p>© 2025 <a href="#">Cửa hàng Sách ABC</a></p>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL CHI TIẾT SẢN PHẨM ===== -->
+    <div id="productModal" class="modal hidden">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalName"></h2>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <p class="modal-desc" id="modalDesc"></p>
+                    <div class="modal-actions">
+                        <button class="btn-primary" onclick="alert('Tính năng đặt hàng sẽ được cập nhật!')">Đặt hàng</button>
+                        <button class="btn-secondary" id="modalCloseBtn">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="script.js"></script>
+</body>

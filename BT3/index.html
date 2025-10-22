@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng Sách ABC</title>
+    <!-- Liên kết file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===== HEADER - Thanh điều hướng cố định ===== -->
+    <header>
+        <div class="container header-inner">
+            <h1>Cửa hàng Sách ABC</h1>
+            <!-- Menu điều hướng ngang -->
+            <nav>
+                <ul>
+                    <li><a href="#gioi-thieu">Trang chủ</a></li>
+                    <li><a href="#danh-sach-san-pham">Sản phẩm</a></li>
+                    <li><a href="#gioi-thieu">Giới thiệu</a></li>
+                    <li><a href="#lien-he">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION - Phần giới thiệu nổi bật ===== -->
+    <section class="hero">
+        <div class="container">
+            <h2>Giới thiệu</h2>
+            <p>Chào mừng đến với Cửa hàng Sách ABC — nơi quy tụ những đầu sách hay, phục vụ mọi sở thích đọc. Tìm kiếm,
+                chọn mua và khám phá kiến thức mỗi ngày.</p>
+            <!-- Call-to-Action button -->
+            <a href="#danh-sach-san-pham" class="btn-primary">Khám phá ngay</a>
+        </div>
+    </section>
+
+    <!-- ===== NỘI DUNG CHÍNH ===== -->
+    <main>
+        <!-- ===== DANH SÁCH SẢN PHẨM ===== -->
+        <section id="danh-sach-san-pham" class="products-section">
+            <div class="container">
+                <h2>Sản phẩm nổi bật</h2>
+
+                <!-- ===== THANH TÌM KIẾM VÀ NÚT THÊM ===== -->
+                <div class="product-controls">
+                    <!-- Tìm kiếm sản phẩm -->
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                        <button id="searchBtn" class="btn-secondary">Tìm</button>
+                    </div>
+                    <!-- Nút thêm sản phẩm -->
+                    <button id="addProductBtn" class="btn-primary">+ Thêm sản phẩm</button>
+                </div>
+
+                <!-- ===== FORM THÊM SẢN PHẨM (Ẩn mặc định) ===== -->
+                <div id="addProductForm" class="hidden">
+                    <form id="productForm" class="product-form">
+                        <h3>Thêm sản phẩm mới</h3>
+                        <div>
+                            <label for="productName">Tên sản phẩm</label>
+                            <input type="text" id="productName" name="productName" required>
+                        </div>
+                        <div>
+                            <label for="productDesc">Mô tả</label>
+                            <textarea id="productDesc" name="productDesc" rows="3" required></textarea>
+                        </div>
+                        <div>
+                            <label for="productPrice">Giá (₫)</label>
+                            <input type="number" id="productPrice" name="productPrice" required>
+                        </div>
+                        <div>
+                            <label for="productImage">URL hình ảnh</label>
+                            <input type="text" id="productImage" name="productImage" placeholder="../Ảnh-product/...">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Lưu sản phẩm</button>
+                            <button type="button" id="cancelBtn" class="btn-secondary">Hủy</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Grid layout hiển thị 3 cột trên desktop, responsive trên mobile -->
+                <div class="products-grid">
+                    <!-- Card sản phẩm 1 -->
+                    <article class="card product-item">
+                        <div class="media">
+                            <img src="../Ảnh-product/Nhà-giả-kim.png" alt="Bìa sách Nhà giả kim">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="product-name">Nhà giả kim</h3>
+                            <p>Một cuốn tiểu thuyết lôi cuốn về cuộc sống và hành trình tìm kiếm bản thân.</p>
+                            <p class="price"><strong>120.000₫</strong></p>
+                        </div>
+                    </article>
+
+                    <!-- Card sản phẩm 2 -->
+                    <article class="card product-item">
+                        <div class="media">
+                            <img src="../Ảnh-product/Sách-kỹ-năng-sống.png" alt="Bìa sách Kỹ năng sống">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="product-name">Sách Kỹ năng sống</h3>
+                            <p>Hướng dẫn thực tế giúp cải thiện thói quen và nâng cao hiệu suất cá nhân.</p>
+                            <p class="price"><strong>89.000₫</strong></p>
+                        </div>
+                    </article>
+
+                    <!-- Card sản phẩm 3 -->
+                    <article class="card product-item">
+                        <div class="media">
+                            <img src="../Ảnh-product/Sách-thiếu-nhi.png" alt="Bìa sách Thiếu nhi">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="product-name">Sách Thiếu nhi</h3>
+                            <p>Những câu chuyện nhẹ nhàng, giáo dục, phù hợp cho bé phát triển tư duy và tình cảm.</p>
+                            <p class="price"><strong>75.000₫</strong></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FORM LIÊN HỆ ===== -->
+        <section id="lien-he">
+            <div class="container">
+                <h2>Liên hệ</h2>
+                <!-- Form căn giữa với validation -->
+                <form action="#" method="post" novalidate>
+                    <!-- Trường nhập tên -->
+                    <div>
+                        <label for="name">Tên</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <!-- Trường nhập email -->
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <!-- Trường nhập nội dung -->
+                    <div>
+                        <label for="message">Nội dung</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <!-- Nút gửi form -->
+                    <div>
+                        <button type="submit" class="btn-primary">Gửi</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container footer-inner">
+            <p>Cửa hàng Sách ABC — Địa chỉ: 123 Đường Sách, Thành phố</p>
+            <p>© 2025 <a href="#">Cửa hàng Sách ABC</a></p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="script.js"></script>
+</body>
